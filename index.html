@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>PGP Encrypt / Decrypt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h1>PGP Encrypt / Decrypt</h1>
+      <p class="subtitle">Files &amp; keys never leave your device. 100% local in your browser.</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" id="tabEncrypt" role="tab" aria-selected="true"
+              onclick="showTab('encrypt')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Encrypt
+      </button>
+      <button class="tab" id="tabDecrypt" role="tab" aria-selected="false"
+              onclick="showTab('decrypt')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+        </svg>
+        Decrypt
+      </button>
+    </nav>
+
+    <!-- ENCRYPT -->
+    <section id="panelEncrypt" class="panel active" role="tabpanel">
+      <div class="field">
+        <label for="pubKeyFile">Recipient public key</label>
+        <p class="field-hint">Upload their <code>.asc</code> / <code>.gpg</code> public key file</p>
+        <label class="file-drop" for="pubKeyFile">
+          <span class="file-drop-icon">🔑</span>
+          <span class="file-drop-text" data-for="pubKeyFile">Choose public key file</span>
+        </label>
+        <input type="file" id="pubKeyFile" accept=".asc,.gpg,.key,.pub,.txt" class="file-input">
+      </div>
+
+      <div class="field">
+        <label for="encFile">File to encrypt</label>
+        <p class="field-hint">Any file type — you'll get <code>enc-&lt;name&gt;.asc</code></p>
+        <label class="file-drop" for="encFile">
+          <span class="file-drop-icon">📄</span>
+          <span class="file-drop-text" data-for="encFile">Choose file</span>
+        </label>
+        <input type="file" id="encFile" class="file-input">
+      </div>
+
+      <button class="btn primary" id="encBtn" onclick="doEncrypt()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Encrypt &amp; Download
+      </button>
+      <div id="encStatus" class="status" role="status"></div>
+    </section>
+
+    <!-- DECRYPT -->
+    <section id="panelDecrypt" class="panel" role="tabpanel">
+      <div class="field">
+        <label for="privKeyFile">Your private key</label>
+        <p class="field-hint">Upload your <code>.asc</code> / <code>.gpg</code> secret key file</p>
+        <label class="file-drop" for="privKeyFile">
+          <span class="file-drop-icon">🔐</span>
+          <span class="file-drop-text" data-for="privKeyFile">Choose private key file</span>
+        </label>
+        <input type="file" id="privKeyFile" accept=".asc,.gpg,.key,.sec,.txt" class="file-input">
+      </div>
+
+      <div class="field">
+        <label for="passphrase">Passphrase</label>
+        <p class="field-hint">Leave empty if your key has none</p>
+        <input type="password" id="passphrase" class="text-input" placeholder="Enter passphrase">
+      </div>
+
+      <div class="field">
+        <label for="decFile">Encrypted file</label>
+        <p class="field-hint">Upload the <code>.asc</code> / <code>.gpg</code> file to decrypt</p>
+        <label class="file-drop" for="decFile">
+          <span class="file-drop-icon">📦</span>
+          <span class="file-drop-text" data-for="decFile">Choose encrypted file</span>
+        </label>
+        <input type="file" id="decFile" accept=".asc,.gpg,.txt" class="file-input">
+      </div>
+
+      <button class="btn primary" id="decBtn" onclick="doDecrypt()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+        </svg>
+        Decrypt &amp; Download
+      </button>
+      <div id="decStatus" class="status" role="status"></div>
+    </section>
+
+    <footer class="foot">
+      <span>OpenPGP.js · runs offline · no uploads</span>
+    </footer>
+  </main>
+
+  <script src="openpgp.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
